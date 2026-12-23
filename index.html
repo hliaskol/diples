@@ -1,0 +1,284 @@
+# diples
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Παραδοσιακές Δίπλες | Το Χρυσό Γλυκό της Παράδοσης</title>
+    <style>
+        /* Βασικές Ρυθμίσεις & Χρώματα (Μέλι, Κανέλα, Κρέμα) */
+        :root {
+            --honey-gold: #d48817;
+            --dark-honey: #a86508;
+            --cream-bg: #fdf8f0;
+            --text-dark: #3b2a1a;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Επικεφαλίδα & Μενού */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-honey);
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--honey-gold);
+        }
+
+        /* Κεντρικό Banner (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(59, 42, 26, 0.6), rgba(59, 42, 26, 0.6)), 
+                        url('https://unsplash.com') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .btn {
+            background-color: var(--honey-gold);
+            color: var(--white);
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-honey);
+        }
+
+        /* Γενικά Containers */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark-honey);
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Ενότητα Συνταγής (Grid) */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .ingredients {
+            background-color: #faf0df;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .ingredients ul {
+            padding-left: 20px;
+        }
+
+        .ingredients li {
+            margin-bottom: 8px;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 12px;
+        }
+
+        /* Ενότητα Παράδοσης */
+        .tradition-box {
+            text-align: center;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Φόρμα Παραγγελίας / Επικοινωνίας */
+        .contact-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        /* Υποσέλιδο (Footer) */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        /* Προσαρμογή για κινητά */
+        @media (max-width: 768px) {
+            .recipe-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">🍯 Χρυσές Δίπλες</a>
+        <nav>
+            <a href="#tradition">Η Παράδοση</a>
+            <a href="#recipe">Συνταγή</a>
+            <a href="#order">Παραγγελία</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Τραγανές, Μελωμένες, Αυθεντικές</h1>
+        <p>Ανακαλύψτε την τέχνη της παραδοσιακής πελοποννησιακής δίπλας. Φτιαγμένες με αγνά υλικά, θυμαρίσιο μέλι, καρύδι και κανέλα.</p>
+        <a href="#recipe" class="btn">Δείτε τη Συνταγή</a>
+    </section>
+
+    <div class="container" id="tradition">
+        <div class="tradition-box">
+            <h2>Το Γλυκό της Χαράς & των Γιορτών</h2>
+            <p>Οι δίπλες αποτελούν αναπόσπαστο κομμάτι της ελληνικής παράδοσης, ειδικά στην Πελοπόννησο. Συμβολίζουν την αφθονία, τη γλυκύτητα και την ευημερία, γι' αυτό και προσφέρονται παραδοσιακά στους γάμους, τις βαπτίσεις, αλλά και τα Χριστούγεννα και την Πρωτοχρονιά.</p>
+        </div>
+    </div>
+
+    <div class="container" id="recipe">
+        <h2>Αυθεντική Συνταγή για Δίπλες</h2>
+        <div class="recipe-grid">
+            <div class="ingredients">
+                <h3>Υλικά</h3>
+                <ul>
+                    <li><strong>5</strong> αυγά (σε θερμοκρασία δωματίου)</li>
+                    <li><strong>500 γρ.</strong> αλεύρι για όλες τις χρήσεις</li>
+                    <li><strong>1 κ.σ.</strong> ελαιόλαδο</li>
+                    <li><strong>1 σφηνάκι</strong> τσίπουρο ή κονιάκ</li>
+                    <li><strong>1 πρέζα</strong> αλάτι</li>
+                    <li>Χυμό από <strong>μισό πορτοκάλι</strong></li>
+                    <li>Λάδι για το τηγάνισμα</li>
+                </ul>
+                <h4>Για το σερβίρισμα:</h4>
+                <ul>
+                    <li><strong>300 γρ.</strong> θυμαρίσιο μέλι</li>
+                    <li><strong>150 γρ.</strong> καρύδια χοντροκομμένα</li>
+                    <li>Κανέλα σε σκόνη</li>
+                </ul>
+            </div>
+
+            <div class="instructions">
+                <h3>Εκτέλεση</h3>
+                <ol>
+                    <li><strong>Ζύμη:</strong> Χτυπάμε τα αυγά με το αλάτι, το ελαιόλαδο, το τσίπουρο και τον χυμό πορτοκαλιού. Προσθέτουμε σταδιακά το αλεύρι μέχρι να γίνει μια ελαστική ζύμη που δεν κολλάει στα χέρια. Την αφήνουμε να ξεκουραστεί για 30 λεπτά.</li>
+                    <li><strong>Άνοιγμα φύλλου:</strong> Χωρίζουμε τη ζύμη σε μπαλάκια και ανοίγουμε πολύ λεπτό φύλλο με τον πλάστη (ή με μηχανή ζυμαρικών).</li>
+                    <li><strong>Κόψιμο:</strong> Κόβουμε το φύλλο σε ορθογώνιες λωρίδες (περίπου 10x20 εκ.).</li>
+                    <li><strong>Τηγάνισμα & Δίπλωμα:</strong> Ζεσταίνουμε άφθονο λάδι. Ρίχνουμε μια λωρίδα ζύμης και αμέσως, με δύο πιρούνια, τη διπλώνουμε/τυλίγουμε σε ρολό καθώς φουσκώνει και ροδίζει.</li>
+                    <li><strong>Μέλωμα:</strong> Στραγγίζουμε τις δίπλες σε απορροφητικό χαρτί. Ζεσταίνουμε ελαφρώς το μέλι (με 2-3 κουταλιές νερό αν είναι πολύ πηχτό) και περιχύνουμε τις δίπλες.</li>
+                    <li><strong>Σερβίρισμα:</strong> Πασπαλίζουμε άφθονο καρύδι και κανέλα!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="order">
+        <h2>Παραγγείλτε Φρέσκες Δίπλες</h2>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Ευχαριστούμε! Η παραγγελία σας καταχωρήθηκε.');">
+            <div class="form-group">
+                <label for="name">Ονοματεπώνυμο:</label>
+                <input type="text" id="name" required placeholder="π.χ. Μαρία Παπαδοπούλου">
+            </div>
+            <div class="form-group">
+                <label for="phone">Τηλέφωνο Επικοινωνίας:</label>
+                <input type="tel" id="phone" required placeholder="π.χ. 6900000000">
+            </div>
+            <div class="form-group">
+                <label for="notes">Ποσότητα (σε κιλά) & Σχόλια:</label>
+                <textarea id="notes" rows="3" required placeholder="π.χ. 2 κιλά δίπλες για παραλαβή το Σάββατο"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Αποστολή Παραγγελίας</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Παραδοσιακές Δίπλες. Όλα τα δικαιώματα διατηρούνται.</p>
+    </footer>
+
+</body>
+</html>
